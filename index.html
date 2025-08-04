@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <title>Rifa Pro Fondos</title>
+  <style>
+    body { font-family: sans-serif; text-align: center; background: #f5f5f5; padding: 20px; }
+    .grid { display: grid; grid-template-columns: repeat(10, 1fr); gap: 10px; max-width: 500px; margin: 20px auto; }
+    .boleta {
+      padding: 10px; border-radius: 8px; background: #90ee90; font-weight: bold;
+    }
+  </style>
+</head>
+<body>
+
+  <h1>Rifa Pro Fondos</h1>
+  <p><strong>Excursión Grado Noveno al Golfo de Morrosquillo</strong></p>
+  <p>Valor boleta: $20.000</p>
+
+  <div class="grid" id="boletas"></div>
+
+  <h2>Reserva tu boleta</h2>
+  <form action="https://formsubmit.co/mboterogaravito@gmail.com" method="POST">
+    <input type="hidden" name="_captcha" value="false">
+    <input type="text" name="Nombre" placeholder="Tu nombre" required><br><br>
+    <input type="text" name="Número de boleta" placeholder="Ej: 03" required><br><br>
+    <select name="Método de pago" required>
+      <option value="">Método de pago</option>
+      <option>Nequi</option>
+      <option>Efectivo</option>
+    </select><br><br>
+    <button type="submit">Reservar</button>
+  </form>
+
+  <p>📲 WhatsApp: <a href="https://wa.me/573108849692">3108849692</a> / <a href="https://wa.me/573242295799">3242295799</a></p>
+  <p>💳 Paga por Nequi al <strong>3108849692</strong></p>
+  <p><em>¡Gracias por apoyar nuestra excursión!</em></p>
+
+  <script>
+    const contenedor = document.getElementById('boletas');
+    for (let i = 0; i < 100; i++) {
+      const num = i.toString().padStart(2, '0');
+      const div = document.createElement('div');
+      div.className = 'boleta';
+      div.textContent = num;
+      contenedor.appendChild(div);
+    }
+  </script>
+
+</body>
+</html>
